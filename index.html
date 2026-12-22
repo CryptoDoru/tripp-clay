@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tripp Too Much</title>
+<meta name="claude:search" content="Portfolio for Tripp, a video editor, broadcaster and DJ, sculpted in stop motion clay and laid out like a late 1990s game console menu. Six clay blocks lead to About, Collaborators, Watch, Mixes, Shop and Contact. Collaborators live on a memory card, and each opens a page built as its own strange little website in that artist's style. One endless scroll loops through everything. Clay TVs wake up when a Twitch channel goes live.">
+<meta name="description" content="Tripp is a broadcasting specialist, editor, DJ and swiss army knife of a creative based out of North Atlanta.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#28256b">
+<meta property="og:title" content="Tripp Too Much">
+<meta property="og:description" content="Broadcasting specialist, editor, DJ, swiss army knife of a creative.">
+<link rel="icon" href="%BASE_URL%favicon.png">
+<link rel="preload" as="image" href="%BASE_URL%clay/title.webp">
+<link rel="stylesheet" href="/src/styles.css">
+<link rel="stylesheet" href="/src/artists.css">
+</head>
+<body>
+<a class="skip" href="#people">Skip to the work</a>
+
+<header id="bar">
+  <button id="pausebtn" type="button" aria-haspopup="dialog"><i class="sp" data-s="eye" data-m="look" style="--k:.2" aria-hidden="true"></i><span>Menu</span></button>
+  <div id="addr">
+    <button id="prev" type="button" aria-label="Previous page"></button>
+    <p><span>tripp://</span><b id="where">menu</b></p>
+    <button id="next" type="button" aria-label="Next page"></button>
+  </div>
+  <a id="onair" href="#mixes" hidden><i></i><span></span></a>
+  <button id="snd" type="button" aria-pressed="false" aria-label="Sound effects"></button>
+  <time id="clock"></time>
+</header>
+
+<main id="world">
+  <section id="menu" class="page menu" data-name="Menu" data-path="menu">
+    <canvas data-fx="sky" aria-hidden="true"></canvas>
+    <i class="sp moon" data-s="moon" style="--k:1" aria-hidden="true"></i>
+    <div class="land" aria-hidden="true"></div>
+    <i class="sp walker" data-s="walker" style="--k:.9" aria-hidden="true"></i>
+    <div class="menu-in">
+      <div class="menu-l">
+        <h1><span class="vh">Tripp</span><i class="sp" data-s="title" aria-hidden="true"></i></h1>
+        <div class="box say">
+          <i class="sp" data-s="knife" data-m="look" aria-hidden="true"></i>
+          <p data-say>Hello, I'm Tripp- a broadcasting specialist, editor, DJ, swiss army knife of a creative based out of North Atlanta.</p>
+        </div>
+      </div>
+      <nav class="blocks" aria-label="Main menu">
+        <a class="block" href="#about" data-line="Who I am and the tools I carry."><i class="sp" data-s="knife" data-m="look" aria-hidden="true"></i><b>About</b></a>
+        <a class="block" href="#people" data-line="Knxwledge, Ethereal, Erick the Architect and everyone else on the memory card."><i class="sp" data-s="fingers" data-m="look" aria-hidden="true"></i><b>Collaborators</b></a>
+        <a class="block" href="#watch" data-line="Videos, on a TV that watches you back."><i class="sp" data-s="eye" data-m="look" aria-hidden="true"></i><b>Watch</b></a>
+        <a class="block" href="#mixes" data-line="A turntable you can scratch, and whoever is live right now."><i class="sp" data-s="gram" data-m="look" aria-hidden="true"></i><b>Mixes</b></a>
+        <a class="block" href="#shop" data-line="Pins and socks."><i class="sp" data-s="sock" data-m="spin" aria-hidden="true"></i><b>Shop</b></a>
+        <a class="block" href="#contact" data-line="Email me, DM me, or text me from the flip phone."><i class="sp" data-s="phone" data-m="look" aria-hidden="true"></i><b>Contact</b></a>
+        <i class="sp pick" data-s="pick" aria-hidden="true"></i>
+      </nav>
+    </div>
+    <p class="more">Or just keep scrolling</p>
+  </section>
+
+  <section id="about" class="page about" data-name="About" data-path="about">
+    <div class="wrap">
+      <h2><span class="vh">About</span><i class="sp" data-s="h-about" aria-hidden="true"></i></h2>
+      <div class="about-top">
+        <div class="stand"><i class="sp" data-s="knife" data-m="look" aria-hidden="true"></i></div>
+        <div class="box bio">
+          <p>Hello, I'm Tripp- a broadcasting specialist, editor, DJ, swiss army knife of a creative based out of North Atlanta.</p>
+          <p>Generally proficient in troubleshooting and Audio/Video technical solutions. I enjoy doing exceptional work with cool people and helping make good ideas happen. Welcoming inspiring broadcasting endeavors, both real-time and post-production work of all sorts, and anything ambitious that I could serve as an asset for (animated flyers, visualizers, etc.)</p>
+        </div>
+      </div>
+      <h3 id="tools-h">Pick a tool, see who it was for</h3>
+      <div class="tools" id="tools" role="group" aria-labelledby="tools-h"></div>
+      <div class="box used" id="used" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="people" class="page people" data-name="Collaborators" data-path="collaborators">
+    <div class="wrap">
+      <div class="people-top"><h2><span class="vh">Collaborators</span><i class="sp" data-s="h-collab" aria-hidden="true"></i></h2><i class="sp" data-s="card" data-m="look" aria-hidden="true"></i></div>
+      <div class="cards">
+        <div class="card"><h3>Frequent</h3><div class="slots" id="frequent"></div></div>
+        <div class="card"><h3>Past</h3><div class="slots" id="past"></div></div>
+      </div>
+      <div class="box save" id="save" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div id="artists"></div>
+
+  <section id="watch" class="page watch" data-name="Watch" data-path="watch">
+    <canvas data-fx="tvroom" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h2 class="vh">Watch</h2>
+      <div class="tv" id="tv">
+        <i class="sp" data-s="tv-on" aria-hidden="true"></i>
+        <button type="button" class="screen" id="screen"><img alt=""><video muted loop playsinline hidden></video><span class="snow" aria-hidden="true"></span><b>Play</b></button>
+      </div>
+      <div class="reel" id="reel"></div>
+    </div>
+  </section>
+
+  <section id="mixes" class="page mixes" data-name="Mixes" data-path="mixes">
+    <canvas data-fx="beat" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h2><span class="vh">Mixes</span><i class="sp" data-s="h-mixes" aria-hidden="true"></i></h2>
+      <div class="booth">
+        <div class="deck" id="deck">
+          <i class="sp" data-s="deck" data-m="still" aria-hidden="true"></i>
+          <button type="button" class="rec" id="rec" aria-label="Play or pause. Drag to scratch."><i class="sp" data-s="record" data-m="still" aria-hidden="true"></i></button>
+          <i class="sp arm" data-s="arm" data-m="still" aria-hidden="true"></i>
+        </div>
+        <div class="box list"><p id="now" aria-live="polite">Pick a side. Grab the record to scratch it.</p><ol id="tracks"></ol></div>
+      </div>
+      <div class="live">
+        <h3>Live</h3>
+        <p id="livesay">These TVs wake up when a channel goes live.</p>
+        <div class="sets" id="sets"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" class="page shop" data-name="Shop" data-path="shop">
+    <div class="wrap">
+      <h2><span class="vh">Shop</span><i class="sp" data-s="h-shop" aria-hidden="true"></i></h2>
+      <div class="shelf" id="shelf"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="page contact" data-name="Contact" data-path="contact">
+    <canvas data-fx="chrome" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h2 data-t="Contact">Contact</h2>
+      <form class="flip" id="flip">
+        <div class="lid"><div class="lcd"><p><span>New message</span><time></time></p><label class="vh" for="msg">Message to Tripp</label><textarea id="msg" maxlength="600" placeholder="What are we making?"></textarea><p><span>To: Tripp</span><output for="msg">0/600</output></p></div></div>
+        <div class="keys"><button type="submit" class="send">Send</button><div class="pad" aria-hidden="true"></div></div>
+      </form>
+      <div class="ways">
+        <p class="mail"><a id="mailto"></a><button type="button" id="copy">Copy</button></p>
+        <ul id="links"></ul>
+      </div>
+    </div>
+    <div class="palm" aria-hidden="true"><i class="sp" data-s="palm"></i></div>
+  </section>
+</main>
+
+<dialog id="pause" aria-label="Menu">
+  <div class="box">
+    <h2>Paused</h2>
+    <nav><ul id="pmain"></ul><ul id="ppeople"></ul></nav>
+    <button type="button" class="x" data-close>Back to it</button>
+  </div>
+</dialog>
+
+<dialog id="theater" aria-label="Video">
+  <div class="tin"><div class="film"></div><div class="tbar"><div><h2></h2><p></p></div><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button><button type="button" data-close>Close</button></div></div>
+</dialog>
+
+<canvas id="wipe" aria-hidden="true"></canvas>
+<div id="hand" aria-hidden="true"><i class="sp" data-s="cursor-point"></i></div>
+<noscript><p class="nojs">This site is made of moving clay and needs JavaScript. You can reach Tripp at tripptoomuch@gmail.com.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
